@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>FitCheck – AI Virtual Try-On</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">FitCheck<span class="logo-dot">.</span></div>
+    <p class="tagline">AI-powered outfit try-on</p>
+  </header>
+
+  <!-- STEP INDICATOR -->
+  <div class="steps">
+    <div class="step active" id="step-dot-1"><span>1</span><small>Your Photo</small></div>
+    <div class="step-line"></div>
+    <div class="step" id="step-dot-2"><span>2</span><small>Pick Outfit</small></div>
+    <div class="step-line"></div>
+    <div class="step" id="step-dot-3"><span>3</span><small>Result</small></div>
+  </div>
+
+  <!-- MAIN APP -->
+  <main class="app">
+
+    <!-- SECTION 1: Upload Person Photo -->
+    <section class="panel" id="panel-1">
+      <h2 class="panel-title">Upload your photo</h2>
+      <p class="panel-sub">A clear, front-facing photo gives the best results</p>
+
+      <div class="upload-zone" id="person-upload-zone">
+        <input type="file" id="person-input" accept="image/*" hidden />
+        <div class="upload-icon">👤</div>
+        <p>Tap to upload or drag & drop</p>
+        <small>JPG, PNG, WEBP • Max 10MB</small>
+      </div>
+
+      <div class="preview-wrap hidden" id="person-preview-wrap">
+        <img id="person-preview" src="" alt="Your photo" />
+        <button class="btn-ghost" id="person-change">Change photo</button>
+      </div>
+
+      <button class="btn-primary" id="go-to-step2" disabled>Choose Outfit →</button>
+    </section>
+
+    <!-- SECTION 2: Choose Outfit -->
+    <section class="panel hidden" id="panel-2">
+      <h2 class="panel-title">Choose an outfit</h2>
+
+      <!-- Tab switcher -->
+      <div class="tabs">
+        <button class="tab active" data-tab="catalog">📚 Catalog</button>
+        <button class="tab" data-tab="upload">📤 Upload Outfit</button>
+      </div>
+
+      <!-- Catalog Tab -->
+      <div class="tab-content" id="tab-catalog">
+        <div class="filter-bar">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="casual">Casual</button>
+          <button class="filter" data-filter="formal">Formal</button>
+          <button class="filter" data-filter="ethnic">Ethnic</button>
+          <button class="filter" data-filter="sport">Sport</button>
+        </div>
+        <div class="outfit-grid" id="outfit-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Upload Tab -->
+      <div class="tab-content hidden" id="tab-upload">
+        <div class="upload-zone" id="outfit-upload-zone">
+          <input type="file" id="outfit-input" accept="image/*" hidden />
+          <div class="upload-icon">👗</div>
+          <p>Upload a dress or outfit image</p>
+          <small>Works best with plain/white background</small>
+        </div>
+        <div class="preview-wrap hidden" id="outfit-preview-wrap">
+          <img id="outfit-preview" src="" alt="Outfit" />
+          <button class="btn-ghost" id="outfit-change">Change outfit</button>
+        </div>
+      </div>
+
+      <div class="selected-bar hidden" id="selected-bar">
+        <span>✅ Outfit selected</span>
+        <button class="btn-primary" id="go-to-step3">Try it on →</button>
+      </div>
+
+      <button class="btn-ghost" id="back-to-step1">← Back</button>
+    </section>
+
+    <!-- SECTION 3: Result -->
+    <section class="panel hidden" id="panel-3">
+      <h2 class="panel-title">Your look ✨</h2>
+
+      <div class="result-container">
+        <!-- Side by side previews -->
+        <div class="result-previews">
+          <div class="result-thumb">
+            <img id="result-person" src="" alt="You" />
+            <span>You</span>
+          </div>
+          <div class="result-arrow">+</div>
+          <div class="result-thumb">
+            <img id="result-outfit" src="" alt="Outfit" />
+            <span>Outfit</span>
+          </div>
+        </div>
+
+        <!-- AI Analysis Box -->
+        <div class="ai-box" id="ai-box">
+          <div class="ai-header">
+            <span class="ai-badge">AI</span>
+            <span>Style Analysis</span>
+          </div>
+          <div class="ai-content" id="ai-content">
+            <div class="loader">
+              <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Outfit Score -->
+        <div class="score-row hidden" id="score-row">
+          <div class="score-card" id="score-vibe"></div>
+          <div class="score-card" id="score-occasion"></div>
+          <div class="score-card" id="score-tip"></div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-ghost" id="try-another">Try Another Outfit</button>
+        <button class="btn-primary" id="start-over">Start Over</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="js/outfits.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
